@@ -1,0 +1,21 @@
+# Конфигурация Prometheus: сбор метрик с приложения и правила алертов
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+# Правила алертов (пороговые значения)
+alerting:
+  alertmanagers: []
+
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+scrape_configs:
+  # Сбор метрик с Spring Boot Actuator (эндпоинт /actuator/prometheus)
+  - job_name: 'memory-consumer-app'
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ['app:8080']
+        labels:
+          application: memory-consumer-app

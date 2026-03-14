@@ -1,0 +1,25 @@
+# Конфигурация приложения для сбора метрик и эмуляции потребления памяти
+
+server:
+  port: 8080
+
+spring:
+  application:
+    name: memory-consumer-app
+
+# Включение Actuator и настройка эндпоинтов для Prometheus
+management:
+  endpoints:
+    web:
+      exposure:
+        # Открываем prometheus и health для сбора метрик и проверки состояния
+        include: health,info,prometheus
+  endpoint:
+    prometheus:
+      enabled: true
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+    tags:
+      application: ${spring.application.name}

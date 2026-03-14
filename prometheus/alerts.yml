@@ -1,0 +1,24 @@
+# Правила алертов Prometheus при достижении пороговых значений
+
+groups:
+  - name: memory-consumer-alerts
+    rules:
+      # Алерт: высокое потребление heap памяти JVM (например, более 300 МБ)
+      - alert: HighJvmMemoryUsage
+        expr: sum(jvm_memory_used_bytes{area="heap"}) / 1024 / 1024 > 300
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Высокое потребление heap памяти приложения"
+          description: "JVM heap использует более 300 МБ (текущее значение: {{ $value | printf \"%.1f\" }} МБ)."
+
+      # Алерт: приложение недоступно для сбора метрик
+      - alert: AppScrapeDown
+        expr: up{job="memory-consumer-app"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Приложение memory-consumer-app недоступно"
+          description: "Prometheus не может получить метрики с приложения более 30 секунд."

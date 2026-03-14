@@ -1,0 +1,28 @@
+# Сборка и зависимости
+target/
+build/
+*.jar
+*.war
+*.class
+.gradle/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+*~
+
+# Логи и временные файлы
+log/
+*.log
+.DS_Store
+
+# Переменные окружения и секреты
+.env
+.env.local
+
+# Docker
+.docker/
